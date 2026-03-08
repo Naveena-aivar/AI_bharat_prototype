@@ -1,0 +1,246 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Agent State Indicator Bar Visualizer Styles */
+/* Ensure BarVisualizer container is visible and properly sized */
+.agent-state-indicator [data-lk-bar-visualizer],
+.agent-state-indicator div[data-lk-bar-visualizer] {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px !important;
+  height: 24px !important;
+  width: 100% !important;
+  position: relative !important;
+  z-index: 10 !important;
+}
+
+/* Target bars created by BarVisualizer - span elements */
+.agent-state-indicator [data-lk-bar-visualizer] > span,
+.agent-state-indicator [data-lk-bar-visualizer] span,
+.agent-state-indicator div[data-lk-bar-visualizer] > span,
+.agent-state-indicator div[data-lk-bar-visualizer] span {
+  background-color: rgb(34, 211, 238) !important; /* cyan-400 */
+  border-radius: 9999px !important;
+  width: 5px !important;
+  min-height: 10px !important;
+  max-height: 20px !important;
+  transition: all 0.2s ease !important;
+  box-shadow: 0 0 10px rgba(34, 211, 238, 1), 0 0 20px rgba(34, 211, 238, 0.5) !important;
+  margin: 0 2px !important;
+  display: block !important;
+  opacity: 1 !important;
+  flex-shrink: 0 !important;
+}
+
+/* Highlighted state */
+.agent-state-indicator [data-lk-bar-visualizer] > span[data-lk-highlighted="true"],
+.agent-state-indicator [data-lk-bar-visualizer] span[data-lk-highlighted="true"] {
+  background-color: rgb(103, 232, 249) !important; /* cyan-300 */
+  box-shadow: 0 0 15px rgba(103, 232, 249, 1), 0 0 30px rgba(103, 232, 249, 0.6) !important;
+}
+
+/* Muted state styling */
+.agent-state-indicator [data-lk-bar-visualizer] > span[data-lk-muted="true"],
+.agent-state-indicator [data-lk-bar-visualizer] span[data-lk-muted="true"] {
+  background-color: rgb(34, 211, 238) !important;
+  opacity: 0.6 !important;
+  box-shadow: 0 0 8px rgba(34, 211, 238, 0.8) !important;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom scrollbar styles */
+.scrollbar-thin {
+  scrollbar-width: thin;
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: rgba(17, 24, 39, 0.5);
+  border-radius: 3px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: rgba(6, 182, 212, 0.3);
+  border-radius: 3px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background: rgba(6, 182, 212, 0.5);
+}
+
+/* Pulse animation for fallback bars */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 0.6;
+    transform: scaleY(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+/* --- Aviar logo (voice agent state visualization) --- */
+.aviar-logo {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #1f2937; /* match page background (dark blue-gray) */
+  border-radius: 999px;
+  padding: 12px;
+}
+
+.aviar-logo-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.aviar-logo .segment {
+  fill: #ffffff;
+}
+.aviar-logo .check {
+  fill: #7a68ff;
+}
+
+.aviar-idle {
+  animation: aviar-breathe 3s ease-in-out infinite;
+}
+
+.aviar-listening {
+  animation: aviar-breathe-strong 1.6s ease-in-out infinite;
+}
+.aviar-thinking .aviar-logo-svg {
+  animation: aviar-rotate-alternating 4s ease-in-out infinite;
+}
+
+.aviar-pentagon {
+  opacity: 1;
+  transition: opacity 0.4s ease;
+}
+.aviar-speaking .aviar-pentagon {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.aviar-bars {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+.aviar-speaking .aviar-bars {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.aviar-bar {
+  transform-origin: 50% 50%;
+  transform: scaleY(0.4);
+  fill: #ffffff;
+}
+.aviar-bar-center {
+  fill: #7a68ff;
+}
+.aviar-speaking .aviar-bar {
+  animation: aviar-bar-wave 1.6s ease-in-out infinite;
+}
+.aviar-speaking .aviar-bar-1 { animation-delay: 0s; }
+.aviar-speaking .aviar-bar-2 { animation-delay: 0.2s; }
+.aviar-speaking .aviar-bar-3 { animation-delay: 0.4s; }
+.aviar-speaking .aviar-bar-4 { animation-delay: 0.6s; }
+.aviar-speaking .aviar-bar-5 { animation-delay: 0.8s; }
+
+.aviar-speak-wave {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.aviar-asleep {
+  opacity: 0.4;
+  animation: aviar-breathe 4s ease-in-out infinite;
+}
+
+@keyframes aviar-breathe {
+  0% { transform: scale(0.96); }
+  50% { transform: scale(1); }
+  100% { transform: scale(0.96); }
+}
+
+@keyframes aviar-breathe-strong {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+
+@keyframes aviar-rotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes aviar-rotate-alternating {
+  0% { transform: rotate(0deg); }
+  5% { transform: rotate(0deg); }
+  50% { transform: rotate(360deg); }
+  55% { transform: rotate(360deg); }
+  100% { transform: rotate(0deg); }
+}
+
+@keyframes aviar-pulse-check {
+  0% { transform: translateY(0) scale(1); stroke-width: 18; }
+  50% { transform: translateY(-4px) scale(1.05); stroke-width: 20; }
+  100% { transform: translateY(0) scale(1); stroke-width: 18; }
+}
+
+@keyframes aviar-speak-glow {
+  0%, 100% {
+    filter:
+      drop-shadow(0 0 4px rgba(123, 92, 255, 0.4))
+      drop-shadow(0 0 10px rgba(123, 92, 255, 0.25))
+      drop-shadow(0 0 18px rgba(255, 255, 255, 0.08));
+  }
+  50% {
+    filter:
+      drop-shadow(0 0 8px rgba(123, 92, 255, 0.7))
+      drop-shadow(0 0 18px rgba(123, 92, 255, 0.45))
+      drop-shadow(0 0 28px rgba(255, 255, 255, 0.2));
+  }
+}
+
+@keyframes aviar-wave-out {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+    border-color: rgba(123, 92, 255, 0.55);
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+    border-color: rgba(123, 92, 255, 0);
+  }
+}
+
+@keyframes aviar-bar-wave {
+  0%, 100% { transform: scaleY(0.35); }
+  25% { transform: scaleY(0.85); }
+  50% { transform: scaleY(1); }
+  75% { transform: scaleY(0.5); }
+}
+
+@keyframes aviar-wave-out-polygon {
+  0% { transform: scale(1); opacity: 0.75; }
+  100% { transform: scale(1.85); opacity: 0; }
+}
+
